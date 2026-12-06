@@ -392,6 +392,13 @@ apply_cyder_patch() {
     echo "Already applied: $(basename "$patch_file") (guard detected)"
     return 0
   fi
+  # The dsound backport deletes dsound_convert.c and make_fir.  macOS patch
+  # leaves deleted files empty, so the reverse probe cannot recognise it.
+  if [[ "$(basename "$patch_file")" == "wine-11.20-dsound-resampler.patch" ]] &&
+     grep -Fq 'static void put_samples(' "$WINE_SRC/dlls/dsound/mixer.c" 2>/dev/null; then
+    echo "Already applied: $(basename "$patch_file") (marker detected)"
+    return 0
+  fi
   if patch --forward --batch --dry-run -s -d "$WINE_SRC" -p1 < "$patch_file"; then
     patch --forward --batch -s -d "$WINE_SRC" -p1 < "$patch_file"
     echo "Applied $(basename "$patch_file")"
@@ -558,6 +565,7 @@ if [[ "$CX_VERSION" == "26" ]]; then
   apply_cyder_patch "$OGOM/patches/cyder-ntdll-native-ddraw-path.patch"
   apply_cyder_patch "$OGOM/patches/cyder-ntdll-mono-gs-last-error.patch"
   apply_cyder_patch "$OGOM/patches/cyder-wpcap-pcap-init-availability.patch"
+  apply_cyder_patch "$OGOM/patches/wine-11.20-dsound-resampler.patch"
 
   apply_maplestory_patch() {
       local patch_name="$1"

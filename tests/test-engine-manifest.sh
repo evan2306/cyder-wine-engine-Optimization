@@ -89,3 +89,6 @@ assert_contains "$(cat "$TMP/engine-manifest.json")" '"native-ddraw-path-v1"' \
   'manifest must advertise the native ddraw startup snapshot capability'
 assert_contains "$(cat "$TMP/engine-manifest.json")" 'cyder-ntdll-native-ddraw-path.patch' \
   'manifest must pin the maintained native ddraw patch'
+
+# DirectSound resampler backport.
+assert_contains "$(cat "$TMP/engine-manifest.json")" "wine-11.20-dsound-resampler.patch" "manifest should record the dsound resampler backport"
