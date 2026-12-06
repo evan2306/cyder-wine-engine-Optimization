@@ -28,31 +28,32 @@ Patch order for the CX26.3 / Wine 11.0 Cyder engine:
 21. `cyder-ntdll-native-ddraw-path.patch`
 22. `cyder-ntdll-mono-gs-last-error.patch`
 23. `cyder-wpcap-pcap-init-availability.patch`
-24. `maplestory-cx26-message-wait-handoff.patch`
-25. `maplestory-cx26-kernelbase-charprev-null.patch`
-26. `maplestory-cx26-win32u-spi-sticky-filter-keys.patch`
-27. `maplestory-cx26-core.patch`
-28. `maplestory-cx26-window-resizable-flag.patch`
-29. `maplestory-cx26-tmp-module-name.patch`
-30. `maplestory-cx26-dbghelp-dwarf-guard.patch`
-31. `maplestory-cx26-d3d11-shared-texture-test.patch`
-32. `maplestory-cx26-d3dmetal-legacy-surface.patch`
-33. `maplestory-cx26-plain-metal-layer.patch`
-34. `maplestory-cx26-d3d11-full-clear.patch`
-35. `maplestory-cx26-dxgi-shared-handle.patch`
-36. `maplestory-cx26-texture-user-memory-reload.patch`
-37. `maplestory-cx26-blackxchg-foreground.patch`
-38. `maplestory-cx26-fullscreen-restore.patch`
-39. `maplestory-cx26-no-sched-yield.patch`
-40. `maplestory-cx26-file-cache-adaptive.patch`
-41. `maplestory-cx26-file-cache-capacity.patch`
-42. `maplestory-cx26-wz-readahead.patch`
-43. `maplestory-cx26-io-ring.patch`
-44. `maplestory-cx26-io-ring-arm.patch`
-45. `maplestory-cx26-io-summary.patch`
-46. `maplestory-cx26-io-timeline.patch`
-47. `maplestory-cx26-io-cache-stats.patch`
-48. `maplestory-cx26-section-map-summary.patch`
+24. `wine-11.20-dsound-resampler.patch`
+25. `maplestory-cx26-message-wait-handoff.patch`
+26. `maplestory-cx26-kernelbase-charprev-null.patch`
+27. `maplestory-cx26-win32u-spi-sticky-filter-keys.patch`
+28. `maplestory-cx26-core.patch`
+29. `maplestory-cx26-window-resizable-flag.patch`
+30. `maplestory-cx26-tmp-module-name.patch`
+31. `maplestory-cx26-dbghelp-dwarf-guard.patch`
+32. `maplestory-cx26-d3d11-shared-texture-test.patch`
+33. `maplestory-cx26-d3dmetal-legacy-surface.patch`
+34. `maplestory-cx26-plain-metal-layer.patch`
+35. `maplestory-cx26-d3d11-full-clear.patch`
+36. `maplestory-cx26-dxgi-shared-handle.patch`
+37. `maplestory-cx26-texture-user-memory-reload.patch`
+38. `maplestory-cx26-blackxchg-foreground.patch`
+39. `maplestory-cx26-fullscreen-restore.patch`
+40. `maplestory-cx26-no-sched-yield.patch`
+41. `maplestory-cx26-file-cache-adaptive.patch`
+42. `maplestory-cx26-file-cache-capacity.patch`
+43. `maplestory-cx26-wz-readahead.patch`
+44. `maplestory-cx26-io-ring.patch`
+45. `maplestory-cx26-io-ring-arm.patch`
+46. `maplestory-cx26-io-summary.patch`
+47. `maplestory-cx26-io-timeline.patch`
+48. `maplestory-cx26-io-cache-stats.patch`
+49. `maplestory-cx26-section-map-summary.patch`
 
 `w1-win32u-vulkan-soname.patch` is not part of the default patch set. It is a
 special-case build-only fallback for CX26 source trees where `win32u/vulkan.c`
@@ -564,6 +565,18 @@ patch idempotence/round-trip and legacy-workaround migration. The winemac tests
 retain all 32 real flag combinations and native flush-before-present behavior.
 The manifest writer reads the canonical ordered release config.
 See `docs/upstream-wine-11/bluecg-a6-present-regression.md` for evidence/limits.
+
+`wine-11.20-dsound-resampler.patch` backports the DirectSound resampler and
+mixer rework merged between Wine 11.0 and 11.20 (52 upstream commits, mostly
+Anton Baskanov and Matteo Bruni; the patch header lists each hash). It is
+applied to every CX26 build. Wine 11.0 resamples each buffer whose rate differs
+from the device mix rate with a scalar FIR. With many simultaneous voices,
+`wine_dsound_mixer` saturates a core (MapleStory mob/skill bursts: 91–95% with
+sound on, ~0% muted). The 7.1 output, per-call device and capture-lock commits
+are not part of the backport. CrossOver's CX HACK 21897 and `version.rc` are
+kept. macOS `patch` leaves the two deleted files (`dsound_convert.c`,
+`make_fir`) empty and cannot reverse-check them, so `build-wine.sh` detects the
+patch by `static void put_samples(` in `dlls/dsound/mixer.c`.
 
 `wine-win32u-preserve-flush-flags.patch` backports Wine b3c408b3 (11.3),
 before the context-bind and winemac presentation patches. Interval updates OR

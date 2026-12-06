@@ -211,3 +211,6 @@ assert_contains "$output" "$ROOT/patches/cyder-winemac-gl-profile.patch" "build 
 assert_contains "$output" "$ROOT/patches/wine-winemac-hide-client-view-on-gdi-flush.patch" "build should hide stale GL views on GDI flush"
 assert_contains "$output" "$ROOT/patches/cyder-winemac-reattach-hidden-gl-client-view.patch" "build should attach replacement contexts to established hidden views"
 assert_contains "$output" "$ROOT/patches/cyder-winemac-surface-profile.patch" "build should include opt-in GDI surface profiling"
+
+# DirectSound resampler backport (Wine 11.0 -> 11.20) for every CX26 build.
+assert_contains "$output" "$ROOT/patches/wine-11.20-dsound-resampler.patch" "build should apply the dsound resampler backport"

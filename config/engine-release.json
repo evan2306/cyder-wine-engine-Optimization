@@ -46,6 +46,7 @@
     "cyder-ntdll-native-ddraw-path.patch",
     "cyder-ntdll-mono-gs-last-error.patch",
     "cyder-wpcap-pcap-init-availability.patch",
+    "wine-11.20-dsound-resampler.patch",
     "maplestory-cx26-message-wait-handoff.patch",
     "maplestory-cx26-kernelbase-charprev-null.patch",
     "maplestory-cx26-win32u-spi-sticky-filter-keys.patch",

@@ -66,6 +66,7 @@ tests=(
   test-pack-weak-import-scan.sh
   test-minos-unavailable-funcs.sh
   test-wpcap-pcap-init-availability.sh
+  test-dsound-resampler-backport.sh
 )
 
 for test_file in "${tests[@]}"; do
