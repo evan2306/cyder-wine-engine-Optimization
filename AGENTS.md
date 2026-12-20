@@ -10,7 +10,8 @@ This checkout is `~/ogom/cyder-wine-engine`.
 1. [`docs/incremental-build-and-patches.md`](docs/incremental-build-and-patches.md)
 2. [`docs/engine-development-test-workflow.zh-TW.md`](docs/engine-development-test-workflow.zh-TW.md)
 3. [`patches/README.md`](patches/README.md) (apply order and intent)
-4. The skill for the task (Claude Code does not load skills automatically):
+4. The skill for the task. `.claude/skills` links to `.agents/skills`, so
+   Claude Code offers them; edit skills only under `.agents/skills/`:
 
 | Work | Skill |
 |---|---|
@@ -47,6 +48,14 @@ This checkout is `~/ogom/cyder-wine-engine`.
    `git worktree list` and the folder's contents.
 8. **Say what was not tested.** A passing suite or a packed archive is not a
    game test.
+9. **Keep findings clean-room**, because any of them may become a Wine bug
+   report. Follow Wine's *Clean Room Guidelines*: never disassemble or read
+   Microsoft code or debug symbols, never look at ReactOS, and never use
+   `+relay` or other debugging on native Microsoft DLLs. Learn what Windows
+   does from a test program run on Windows. Code here is written with LLM
+   tools, so it never goes to Wine or DXMT as code, only as a report. The
+   full checklist is section 10 of
+   [`docs/upstream-contribution-plan.md`](docs/upstream-contribution-plan.md).
 
 ## Where to change what
 
